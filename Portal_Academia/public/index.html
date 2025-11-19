@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Portal | Águilas FC</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            
+            <div class="login-logo">
+                <img src="img/Logo.png" alt="Águilas FC Logo">
+            </div>
+            
+            <h1 class="login-title">Portal Privado</h1>
+            <p class="login-subtitle">Gestiona tu actividad deportiva</p>
+
+            <form id="loginForm">
+                
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-user-tag"></i> Selecciona tu Perfil</label>
+                    <select id="roleSelect" class="role-select" required>
+                        <option value="" disabled selected>-- ¿Quién eres? --</option>
+                        <option value="tutor">Padre / Tutor</option>
+                        <option value="coach">Entrenador</option>
+                        <option value="admin">Administrador</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                    <input type="email" class="form-input" placeholder="usuario@club.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label"><i class="fas fa-lock"></i> Contraseña</label>
+                    <input type="password" class="form-input" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-login">
+                    INGRESAR <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+                </button>
+
+            </form>
+            
+            <div class="login-footer">
+                <a href="#" onclick="openModal('modal-recuperar')">¿Se te olvidó la contraseña?</a>Soporte Técnico</a></p>
+            </div>
+    </div>
+    <div id="modal-recuperar" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Recuperar Contraseña</h3>
+                <button class="close-modal" onclick="closeModal('modal-recuperar')">&times;</button>
+            </div>
+            
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-recuperar', '¡Enlace enviado! Revisa tu bandeja de entrada.')">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="width: 60px; height: 60px; background: rgba(59,130,246,0.1); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 15px;">
+                        <i class="fas fa-lock-open" style="font-size: 1.8rem; color: var(--primary);"></i>
+                    </div>
+                    <p style="color: #cbd5e1; font-size: 0.95rem; line-height: 1.5;">
+                        Ingresa tu correo electrónico asociado y te enviaremos un enlace seguro para crear una nueva contraseña.
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label>Correo Electrónico</label>
+                    <input type="email" class="form-input" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <button type="submit" class="btn-login" style="margin-top: 10px;">
+                    Enviar Enlace de Recuperación
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

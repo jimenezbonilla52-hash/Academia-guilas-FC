@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Tienda Oficial | Águilas FC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body data-page-type="tutor">
+
+    <header id="dynamic-header" class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="img/Logo.png" alt="Logo">
+                <span>Portal Familiar</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="portal_tutor.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="pagos.html"><i class="fas fa-file-invoice-dollar"></i> Pagos</a>
+                <a href="horarios_torneos.html"><i class="fas fa-calendar-alt"></i> Horarios & Torneos</a>
+                <a href="tienda.html" class="active"><i class="fas fa-shopping-bag"></i> Tienda</a>
+                <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.2); margin: 0 10px;"></div>
+                <span style="font-size: 0.9rem; color: white;">Ana Gómez</span>
+                <button onclick="window.location.href='index.html'" class="btn-outline" style="padding: 6px 12px; font-size: 0.8rem; border-radius: 8px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 80px;">
+        
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h1 class="section-title" style="color: white;">Tienda Oficial de Club</h1>
+            <p style="color: #94a3b8;">Equipamiento oficial temporada 2025</p>
+
+            <button onclick="toggleCart()" style="background: #1e293b; color: white; padding: 10px 25px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; display: inline-flex; align-items: center; gap: 10px; margin-top: 20px;">
+                <i class="fas fa-shopping-cart"></i> Ver Carrito 
+                <span id="cartCount" style="background: #ea580c; padding: 2px 8px; border-radius: 50%; font-size: 0.8rem;">0</span>
+            </button>
+        </div>
+
+        <div class="shop-grid">
+            
+            <div class="product-card">
+                <div class="product-img-box"><img src="img/franela_2025.png"></div>
+                <h3 class="product-title">Suete Entrenamiento</h3>
+                <div class="product-price">$25.00</div>
+                <button class="btn-select" onclick="openStoreModal('Suete Entrenamiento', 25, 'img/franela_2025.png', 'ropa')">Seleccionar</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box"><img src="img/Pantalón.png"></div>
+                <h3 class="product-title">Pantalón Oficial</h3>
+                <div class="product-price">$20.00</div>
+                <button class="btn-select" onclick="openStoreModal('Pantalón Oficial', 55, 'img/Pantalón.png', 'ropa')">Seleccionar</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box"><img src="img/Uniforme.png"></div>
+                <h3 class="product-title">Uniforme Completo</h3>
+                <div class="product-price">$45.00</div>
+                <button class="btn-select" onclick="openStoreModal('Uniforme Completo', 45, 'img/Uniforme.png', 'uniforme')">
+                    Seleccionar Tallas
+                </button>
+                </div>
+
+            <div class="product-card">
+                <div class="product-img-box"><img src="img/Mochila.png"></div>
+                <h3 class="product-title">Mochila Club</h3>
+                <div class="product-price">$35.00</div>
+                <button class="btn-select" onclick="openStoreModal('Mochila Club', 35, 'img/Mochila.png', 'unico')">Agregar</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box"><img src="img/Guante.png"></div>
+                <h3 class="product-title">Guantes Pro</h3>
+                <div class="product-price">$15.95</div>
+                <button class="btn-select" onclick="openStoreModal('Guantes Pro', 43.95, 'img/Guante.png', 'guantes')">Seleccionar</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-box"><img src="img/Cinta-de-capitan.png"></div>
+                <h3 class="product-title">Cinta Capitán</h3>
+                <div class="product-price">$6.95</div>
+                <button class="btn-select" onclick="openStoreModal('Cinta Capitán', 6.95, 'img/Cinta-de-capitan.png', 'unico')">Agregar</button>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modal-tienda" class="modal-overlay">
+        <div class="modal-content">
+            <button class="btn-close-modal" onclick="closeStoreModal()">&times;</button>
+            <div class="modal-left">
+                <img id="m-img" src="">
+            </div>
+            <div class="modal-right">
+                <h2 id="m-title" class="m-title"></h2>
+                <div id="m-price" class="m-price"></div>
+                <p class="m-desc">Colección oficial 2025. Material transpirable de alta calidad.</p>
+                
+                <div id="m-stock" class="stock-label"></div>
+
+                <div id="m-selectors"></div>
+
+                <div style="margin-bottom: 20px;">
+                    <label class="form-label">Cantidad</label>
+                    <div class="qty-box">
+                        <button class="qty-btn" onclick="modalQty(-1)">-</button>
+                        <input id="m-qty" class="qty-val" value="1" readonly>
+                        <button class="qty-btn" onclick="modalQty(1)">+</button>
+                    </div>
+                </div>
+
+                <button class="btn-select" onclick="addToCart()">Añadir al Carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Carrito de Compras</h3>
+            <button class="btn-close-modal" style="position:static; font-size:1.5rem;" onclick="toggleCart()">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-body"></div>
+        <div class="cart-footer">
+            <div class="cart-total-line"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+            <div class="cart-total-line"><span>Impuesto (7%)</span><span id="cartTax">$0.00</span></div>
+            <div class="cart-final-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+            <button class="btn-select" onclick="window.location.href='pagos.html'">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if(typeof loadNavbar === 'function') loadNavbar('tutor');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Jugador | Águilas FC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="img/Logo.png" alt="Logo">
+                <span>Panel Técnico</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="portal_entrenador.html"><i class="fas fa-users"></i> Plantilla</a>
+                <a href="calendario_entrenador.html"><i class="fas fa-users"></i> Calendario</a>
+                <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.2); margin: 0 10px;"></div>
+                <span style="font-size: 0.9rem; color: white;">Coach Juan</span>
+                <button onclick="window.location.href='index.html'" class="btn-outline" style="padding: 6px 12px; font-size: 0.8rem; border-radius: 8px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 30px; padding-bottom: 60px;">
+        
+        <a href="portal_entrenador.html" style="display: inline-flex; align-items: center; gap: 8px; color: var(--text-muted); margin-bottom: 20px; font-weight: 500;">
+            <i class="fas fa-arrow-left"></i> Volver a la lista
+        </a>
+
+        <div class="profile-hero">
+            <img src="img/perfil_niño.png" alt="Foto Jugador" class="profile-avatar">
+            <div class="profile-info">
+                <h1>Diego Sánchez</h1>
+                <div class="profile-meta">
+                    <span><i class="fas fa-tshirt"></i> Medio Centro (Sub-14)</span>
+                    <span><i class="fas fa-birthday-cake"></i> 14 Años</span>
+                    <span><i class="fas fa-hashtag"></i> ID: 2025-045</span>
+                </div>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <span class="badge badge-success">Activo</span>
+                    <span class="badge badge-warning">Pago Pendiente</span>
+                </div>
+            </div>
+            <div style="margin-left: auto;">
+                <button class="btn-primary" onclick="openModal('modal-editar')">
+                    <i class="fas fa-edit"></i> Editar Datos
+                </button>
+            </div>
+        </div>
+
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="openTab('resumen')">Resumen General</button>
+            <button class="tab-btn" onclick="openTab('evaluaciones')">Historial Evaluaciones</button>
+            <button class="tab-btn" onclick="openTab('contacto')">Contacto / Tutor</button>
+        </div>
+
+        <div id="resumen" class="tab-content active">
+            <h3 style="color: white; margin-bottom: 20px;">Rendimiento Temporada 2025</h3>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-number text-blue">8.5</span>
+                    <span class="stat-label">Técnica</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number text-green">92%</span>
+                    <span class="stat-label">Asistencia</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number text-orange">12</span>
+                    <span class="stat-label">Partidos</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Goles</span>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h4 style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 15px;">Análisis del Entrenador</h4>
+                    <p style="color: white; font-style: italic; line-height: 1.8;">
+                        "Diego ha mostrado una excelente visión de juego en los últimos partidos. Su control de balón ha mejorado notablemente. El área de enfoque para el próximo mes será la resistencia física en los últimos 15 minutos de partido."
+                    </p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--text-muted); font-size: 0.9rem; text-transform: uppercase; margin-bottom: 15px;">Próximo Objetivo</h4>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; background: rgba(59,130,246,0.2); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.5rem;">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <div>
+                            <div style="font-weight: 700; color: white;">Test de Cooper</div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Meta: > 2400m</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="evaluaciones" class="tab-content">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: white;">Historial de Registros</h3>
+                    <button class="btn-outline" onclick="openModal('modal-evaluacion')">
+                        <i class="fas fa-plus"></i> Nueva Evaluación
+                    </button>
+                </div>
+                
+                <table class="clean-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Tipo Evaluación</th>
+                            <th>Puntaje Global</th>
+                            <th>Comentarios Clave</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>15/10/2025</td>
+                            <td><span class="badge" style="background: rgba(59,130,246,0.2); color: #93c5fd;">Técnica</span></td>
+                            <td><span style="font-weight: 800; color: #4ade80;">8.5</span> / 10</td>
+                            <td>Mejora en control orientado.</td>
+                            <td><a href="#" style="color: var(--primary); font-size: 0.9rem;"><i class="fas fa-eye"></i> Ver</a></td>
+                        </tr>
+                        <tr>
+                            <td>01/09/2025</td>
+                            <td><span class="badge" style="background: rgba(249,115,22,0.2); color: #fb923c;">Física</span></td>
+                            <td><span style="font-weight: 800; color: #fb923c;">7.2</span> / 10</td>
+                            <td>Falta resistencia aeróbica.</td>
+                            <td><a href="#" style="color: var(--primary); font-size: 0.9rem;"><i class="fas fa-eye"></i> Ver</a></td>
+                        </tr>
+                        <tr>
+                            <td>15/08/2025</td>
+                            <td><span class="badge" style="background: rgba(255,255,255,0.1); color: #cbd5e1;">Trimestral</span></td>
+                            <td><span style="font-weight: 800; color: #4ade80;">8.0</span> / 10</td>
+                            <td>Buen inicio de temporada.</td>
+                            <td><a href="#" style="color: var(--primary); font-size: 0.9rem;"><i class="fas fa-eye"></i> Ver</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="contacto" class="tab-content">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3 style="color: white; margin-bottom: 20px;">Datos del Tutor</h3>
+                    <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
+                        <div style="width: 60px; height: 60px; background: var(--bg-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; color: var(--text-muted);">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 1.2rem; color: white;">Ana Gómez</h4>
+                            <p style="color: var(--text-muted);">Madre / Tutora Legal</p>
+                        </div>
+                    </div>
+                    
+                    <div class="widget-item">
+                        <div class="widget-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Teléfono</div>
+                            <div style="font-weight: 600; color: white;">+507 6452-7249</div>
+                        </div>
+                    </div>
+                    <div class="widget-item" style="border: none;">
+                        <div class="widget-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Email</div>
+                            <div style="font-weight: 600; color: white;">ana.gomez@email.com</div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn-primary" style="width: 100%; margin-top: 20px; justify-content: center;" onclick="openModal('modal-mensaje')">
+                        <i class="fas fa-comment-alt"></i> Enviar Mensaje Directo
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <div id="modal-editar" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Editar Ficha Técnica</h3>
+                <button class="close-modal" onclick="closeModal('modal-editar')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-editar', '¡Ficha técnica actualizada!')">
+                
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Edad</label>
+                        <input type="number" class="form-input" value="14" min="4" max="20">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Dorsal (#)</label>
+                        <input type="number" class="form-input" value="10" min="1" max="99">
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 15px;">
+                    <div class="form-group" style="flex: 1;">
+                        <label>Altura (cm)</label>
+                        <input type="number" class="form-input" placeholder="Ej: 165" value="165">
+                    </div>
+                    <div class="form-group" style="flex: 1;">
+                        <label>Peso (kg)</label>
+                        <input type="number" class="form-input" placeholder="Ej: 52" value="52">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Posición en Campo</label>
+                    <select class="role-select">
+                        <option selected>Medio Centro</option>
+                        <option>Delantero Centro</option>
+                        <option>Extremo</option>
+                        <option>Defensa Central</option>
+                        <option>Lateral</option>
+                        <option>Portero</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Pie Dominante</label>
+                    <select class="role-select">
+                        <option selected>Derecho</option>
+                        <option>Izquierdo</option>
+                        <option>Ambidiestro</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Estado Actual</label>
+                    <select class="role-select">
+                        <option selected>🟢 Activo (Disponible)</option>
+                        <option>🟡 En Recuperación (Dudoso)</option>
+                        <option>🔴 Baja Médica (No Disponible)</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn-login" style="margin-top: 10px;">
+                    <i class="fas fa-save"></i> Guardar Cambios
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-evaluacion" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar Evaluación</h3>
+                <button class="close-modal" onclick="closeModal('modal-evaluacion')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-evaluacion', '¡Evaluación registrada!')">
+                <div class="form-group">
+                    <label>Tipo de Evaluación</label>
+                    <select class="role-select">
+                        <option>Técnica Individual</option>
+                        <option>Rendimiento Físico</option>
+                        <option>Táctica</option>
+                    </select>
+                </div>
+                <div class="form-group" style="display: flex; gap: 15px;">
+                    <div style="flex: 1;">
+                        <label>Puntaje (1-10)</label>
+                        <input type="number" class="form-input" min="1" max="10" step="0.1" required>
+                    </div>
+                    <div style="flex: 1;">
+                        <label>Fecha</label>
+                        <input type="date" class="form-input" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Observaciones</label>
+                    <textarea placeholder="Comentarios sobre el desempeño..."></textarea>
+                </div>
+                <button type="submit" class="btn-login">Guardar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-mensaje" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Mensaje al Tutor</h3>
+                <button class="close-modal" onclick="closeModal('modal-mensaje')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-mensaje', '¡Mensaje enviado a Ana Gómez!')">
+                <div class="form-group">
+                    <label>Asunto</label>
+                    <input type="text" class="form-input" value="Reporte de Diego Sánchez" required>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea placeholder="Escribe tu mensaje aquí..."></textarea>
+                </div>
+                <button type="submit" class="btn-login">Enviar Correo</button>
+            </form>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+    
+    <script>
+        function openTab(tabName) {
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(c => c.classList.remove('active'));
+
+            const btns = document.querySelectorAll('.tab-btn');
+            btns.forEach(b => b.classList.remove('active'));
+
+            document.getElementById(tabName).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+</html>

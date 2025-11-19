@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunicación | Panel Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="img/Logo.png" alt="Logo">
+                <span>Panel Admin</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="admin_dashboard.html" ><i class="fas fa-home"></i> Inicio</a>
+                <a href="admin_jugadores.html"><i class="fas fa-futbol"></i> Jugadores</a>
+                <a href="admin_entrenadores.html"><i class="fas fa-whistle"></i> Entrenadores</a>
+                <a href="admin_comunicacion.html"class="active"><i class="fas fa-bullhorn"></i> Comunicación</a>
+                <a href="admin_inventario.htm"><i class="fas fa-tshirt"></i> Tienda</a>
+                <a href="admin_finanzas.html"><i class="fas fa-chart-line"></i> Finanzas</a>
+                <a href="admin_usuarios.html"><i class="fas fa-users-cog"></i> Usuarios</a>
+                <div style="width:1px; height:20px; background:rgba(255,255,255,0.2); margin: 0 10px;"></div>
+                <button onclick="window.location.href='index.html'" class="btn-outline" style="padding: 6px 12px; font-size: 0.8rem; border-radius: 8px;">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+        
+        <div class="section-header">
+            <div>
+                <h1 class="section-title">Centro de Comunicaciones</h1>
+                <p style="color: var(--text-muted);">Gestión de noticias, avisos y soporte a usuarios.</p>
+            </div>
+            <button class="btn-primary" onclick="openModal('modal-nuevo-aviso')">
+                <i class="fas fa-bullhorn"></i> Enviar Aviso Masivo
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <div style="display: flex; flex-direction: column; gap: 25px;">
+                
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="color: white; font-size: 1.2rem; margin: 0;">Noticias y Eventos</h3>
+                        <button class="btn-outline" style="font-size: 0.8rem;" onclick="openModal('modal-nueva-noticia')"><i class="fas fa-plus"></i> Publicar</button>
+                    </div>
+
+                    <div class="widget-item">
+                        <div class="widget-icon" style="background: rgba(59, 130, 246, 0.1); color: var(--primary);">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div style="flex-grow: 1;">
+                            <div style="font-weight: 600; color: white;">Final de Temporada</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Publicado: Hace 2 horas</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="badge badge-success">Visible</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-item">
+                        <div class="widget-icon" style="background: rgba(249, 115, 22, 0.1); color: var(--accent);">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div style="flex-grow: 1;">
+                            <div style="font-weight: 600; color: white;">Suspensión por Lluvia</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Aviso Urgente • Ayer</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="badge badge-warning">Archivado</span>
+                        </div>
+                    </div>
+
+                    <div class="widget-item" style="border: none;">
+                        <div class="widget-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <div style="flex-grow: 1;">
+                            <div style="font-weight: 600; color: white;">Horarios Semana 42</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Calendario • 15 Nov</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <span class="badge badge-success">Visible</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: white; font-size: 1.2rem; margin-bottom: 15px;">Últimos Avisos Enviados</h3>
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <strong style="color: white;">Recordatorio de Pago</strong>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">Email + App</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">Enviado a: <strong>Todos los Tutores (Sub-10)</strong></p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <strong style="color: white;">Reunión Técnica</strong>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">Email</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 0;">Enviado a: <strong>Entrenadores</strong></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: white; font-size: 1.2rem; margin: 0;">Bandeja de Entrada</h3>
+                    <span class="badge badge-warning">3 Nuevos</span>
+                </div>
+                
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Consultas y reportes de los padres.</p>
+
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong style="color: white;">Ana Gómez</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">10:30 AM</span>
+                    </div>
+                    <p style="color: #cbd5e1; font-size: 0.9rem; margin: 5px 0;">"Hola, tengo una duda sobre el cobro de la matrícula..."</p>
+                    <button class="btn-primary" style="padding: 5px 15px; font-size: 0.8rem;" onclick="openModal('modal-responder')">Responder</button>
+                </div>
+
+                <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong style="color: white;">Carlos Ruiz</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">Ayer</span>
+                    </div>
+                    <p style="color: #cbd5e1; font-size: 0.9rem; margin: 5px 0;">"El uniforme talla M le quedó pequeño a mi hijo, ¿puedo cambiarlo?"</p>
+                    <button class="btn-primary" style="padding: 5px 15px; font-size: 0.8rem;" onclick="openModal('modal-responder')">Responder</button>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <strong style="color: white;">Coach Juan</strong>
+                        <span style="color: var(--text-muted); font-size: 0.8rem;">Ayer</span>
+                    </div>
+                    <p style="color: #cbd5e1; font-size: 0.9rem; margin: 5px 0;">"Reporte de incidente: La cancha 2 necesita mantenimiento."</p>
+                    <button class="btn-primary" style="padding: 5px 15px; font-size: 0.8rem;" onclick="openModal('modal-responder')">Responder</button>
+                </div>
+                
+                <button class="btn-outline" style="width: 100%; margin-top: 10px;">Ver todos los mensajes</button>
+            </div>
+
+        </div>
+
+    </main>
+
+    <div id="modal-nuevo-aviso" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Nuevo Comunicado</h3>
+                <button class="close-modal" onclick="closeModal('modal-nuevo-aviso')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-nuevo-aviso', '¡Aviso enviado exitosamente!')">
+                <div class="form-group">
+                    <label>Destinatarios</label>
+                    <select class="role-select">
+                        <option>Todos los Usuarios</option>
+                        <option>Solo Padres / Tutores</option>
+                        <option>Solo Entrenadores</option>
+                        <option>Categoría Sub-14</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Asunto</label>
+                    <input type="text" class="form-input" placeholder="Ej: Cambio de Horario" required>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje</label>
+                    <textarea placeholder="Escribe el contenido del aviso..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label style="display: flex; align-items: center; gap: 10px; font-weight: normal; color: white;">
+                        <input type="checkbox" checked> Enviar también por correo electrónico
+                    </label>
+                </div>
+                <button type="submit" class="btn-login">Enviar Ahora</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-nueva-noticia" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Publicar Noticia / Evento</h3>
+                <button class="close-modal" onclick="closeModal('modal-nueva-noticia')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-nueva-noticia', '¡Noticia publicada!')">
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" class="form-input" placeholder="Ej: Gran Final de Copa" required>
+                </div>
+                <div style="display:flex; gap:15px;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Tipo</label>
+                        <select class="role-select">
+                            <option>Partido</option>
+                            <option>Torneo</option>
+                            <option>Aviso General</option>
+                            <option>Actividad Social</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Fecha del Evento</label>
+                        <input type="date" class="form-input">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea placeholder="Detalles del evento..." style="height: 100px;"></textarea>
+                </div>
+                <button type="submit" class="btn-login" style="background: #10b981;">Publicar en el Portal</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-responder" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Responder a Usuario</h3>
+                <button class="close-modal" onclick="closeModal('modal-responder')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-responder', '¡Respuesta enviada!')">
+                <div class="form-group">
+                    <label>Para:</label>
+                    <input type="text" class="form-input" value="Ana Gómez" readonly style="opacity: 0.7;">
+                </div>
+                <div class="form-group">
+                    <label>Respuesta</label>
+                    <textarea placeholder="Hola Ana, respecto a tu consulta..." required style="height: 150px;"></textarea>
+                </div>
+                <button type="submit" class="btn-login">Enviar Respuesta</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

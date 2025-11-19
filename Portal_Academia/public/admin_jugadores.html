@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión Jugadores | Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="img/Logo.png" alt="Logo">
+                <span>Panel Admin</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="admin_dashboard.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="admin_jugadores.html"class="active"><i class="fas fa-futbol"></i> Jugadores</a>
+                <a href="admin_entrenadores.html"><i class="fas fa-whistle"></i> Entrenadores</a>
+                <a href="admin_comunicacion.html"><i class="fas fa-bullhorn"></i> Comunicación</a>
+                <a href="admin_inventario.htm"><i class="fas fa-tshirt"></i> Tienda</a>
+                <a href="admin_finanzas.html"><i class="fas fa-chart-line"></i> Finanzas</a>
+                <a href="admin_usuarios.html"><i class="fas fa-users-cog"></i> Usuarios</a>
+                <button onclick="window.location.href='index.html'" class="btn-outline"><i class="fas fa-sign-out-alt"></i></button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+        
+        <div class="section-header">
+            <div>
+                <h1 class="section-title">Gestión Deportiva</h1>
+                <p style="color: var(--text-muted);">Administración de plantilla y control de nuevos ingresos.</p>
+            </div>
+            <button class="btn-primary" onclick="openModal('modal-nuevo-jugador')">
+                <i class="fas fa-user-plus"></i> Registrar Nuevo Jugador
+            </button>
+        </div>
+
+        <div class="tabs-nav">
+            <button class="tab-btn active" onclick="openTab('directorio')">
+                <i class="fas fa-users"></i> Directorio de Jugadores
+            </button>
+            <button class="tab-btn" onclick="openTab('inscripciones')">
+                <i class="fas fa-clipboard-list"></i> Solicitudes de Inscripción <span class="badge badge-warning" style="margin-left: 5px;">3</span>
+            </button>
+        </div>
+
+        <div id="directorio" class="tab-content active">
+            
+            <div class="card" style="padding: 15px; margin-bottom: 20px;">
+                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                    <div style="flex: 1;">
+                        <input type="text" class="form-input" placeholder="Buscar por nombre o ID...">
+                    </div>
+                    <div style="width: 200px;">
+                        <select class="role-select" style="margin: 0; padding: 10px;">
+                            <option>Todas las Categorías</option>
+                            <option>Sub-7</option>
+                            <option>Sub-9</option>
+                            <option>Sub-11</option>
+                            <option>Sub-13</option>
+                        </select>
+                    </div>
+                    <button class="btn-outline"><i class="fas fa-filter"></i> Filtrar</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="overflow-x: auto;">
+                    <table class="clean-table">
+                        <thead>
+                            <tr>
+                                <th>Jugador</th>
+                                <th>Categoría</th>
+                                <th>Estado</th>
+                                <th>Asistencia</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <img src="img/perfil_niño.png" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover;">
+                                        <div>
+                                            <strong style="color: white; display: block;">Diego Sánchez</strong>
+                                            <span style="font-size: 0.8rem; color: var(--text-muted);">ID: #2025-045</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge" style="background: rgba(59,130,246,0.2); color: #93c5fd;">Sub-13</span></td>
+                                <td><span class="badge badge-success">Activo</span></td>
+                                <td><span style="color: #10b981; font-weight: bold;">92%</span></td>
+                                <td>
+                                    <button class="btn-outline" style="border:none; color: var(--primary);" onclick="openModal('modal-editar-jugador')" title="Editar Datos"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-outline" style="border:none; color: var(--accent);" onclick="openModal('modal-evaluaciones')" title="Ver Evaluaciones"><i class="fas fa-chart-bar"></i></button>
+                                    <button class="btn-outline" style="border:none; color: #10b981;" onclick="openModal('modal-ascenso')" title="Promover Categoría"><i class="fas fa-level-up-alt"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 10px;">
+                                        <div style="width: 35px; height: 35px; background: #64748b; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">SG</div>
+                                        <div>
+                                            <strong style="color: white; display: block;">Sofía Gómez</strong>
+                                            <span style="font-size: 0.8rem; color: var(--text-muted);">ID: #2025-048</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td><span class="badge" style="background: rgba(59,130,246,0.2); color: #93c5fd;">Sub-11</span></td>
+                                <td><span class="badge badge-warning">Lesión</span></td>
+                                <td><span style="color: #f59e0b; font-weight: bold;">75%</span></td>
+                                <td>
+                                    <button class="btn-outline" style="border:none; color: var(--primary);" onclick="openModal('modal-editar-jugador')"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-outline" style="border:none; color: var(--accent);" onclick="openModal('modal-evaluaciones')"><i class="fas fa-chart-bar"></i></button>
+                                    <button class="btn-outline" style="border:none; color: #64748b; cursor: not-allowed;"><i class="fas fa-level-up-alt"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="inscripciones" class="tab-content">
+            <div class="dashboard-grid">
+                
+                <div class="card" style="border-left: 4px solid #f59e0b;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="color: white; font-size: 1.1rem; margin: 0;">Mateo Díaz</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Categoría: Sub-9 • Nuevo Ingreso</p>
+                            <div style="margin-top: 10px; font-size: 0.85rem; background: rgba(255,255,255,0.05); padding: 8px; border-radius: 6px;">
+                                <i class="fas fa-comment-alt" style="color: var(--accent);"></i> Nota: "Solicitamos aplicar al descuento de hermanos (20%)."
+                            </div>
+                        </div>
+                        <span class="badge badge-warning">Pendiente</span>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <button class="btn-primary" style="background: #10b981; flex: 1;" onclick="openModal('modal-aprobar-inscripcion')"><i class="fas fa-check"></i> Aprobar</button>
+                        <button class="btn-outline" style="border-color: #ef4444; color: #ef4444; flex: 1;" onclick="alert('Solicitud Rechazada')"><i class="fas fa-times"></i> Rechazar</button>
+                    </div>
+                </div>
+
+                <div class="card" style="border-left: 4px solid #3b82f6;">
+                    <div style="display: flex; justify-content: space-between; align-items: start;">
+                        <div>
+                            <h3 style="color: white; font-size: 1.1rem; margin: 0;">Carla Velasco</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Categoría: Sub-11 • Renovación</p>
+                            <div style="margin-top: 10px;">
+                                <span class="badge badge-success">Documentos OK</span>
+                            </div>
+                        </div>
+                        <span class="badge" style="background: rgba(59,130,246,0.2); color: #93c5fd;">Revisión</span>
+                    </div>
+                    <div style="margin-top: 20px; display: flex; gap: 10px;">
+                        <button class="btn-primary" style="background: #10b981; flex: 1;" onclick="alert('Inscripción Renovada Exitosamente')"><i class="fas fa-check"></i> Renovar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <div id="modal-nuevo-jugador" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Registro de Jugador</h3>
+                <button class="close-modal" onclick="closeModal('modal-nuevo-jugador')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-nuevo-jugador', '¡Jugador registrado!')">
+                <h4 style="color: var(--primary); margin-bottom: 10px; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Datos Personales</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Nacimiento</label>
+                        <input type="date" class="form-input" required>
+                    </div>
+                </div>
+                
+                <h4 style="color: var(--primary); margin: 15px 0 10px; font-size: 0.9rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 5px;">Datos Deportivos</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Categoría</label>
+                        <select class="role-select">
+                            <option>Sub-7</option><option>Sub-9</option><option>Sub-11</option><option>Sub-13</option><option>Sub-15</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Posición</label>
+                        <select class="role-select">
+                            <option>Portero</option><option>Defensa</option><option>Medio</option><option>Delantero</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Alergias / Condiciones Médicas</label>
+                    <input type="text" class="form-input" placeholder="Ninguna (Opcional)">
+                </div>
+                <div class="form-group">
+                    <label>Contacto de Emergencia (Tutor)</label>
+                    <input type="text" class="form-input" placeholder="Nombre y Teléfono">
+                </div>
+
+                <button type="submit" class="btn-login">Guardar Ficha</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-editar-jugador" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Editar Datos: Diego Sánchez</h3>
+                <button class="close-modal" onclick="closeModal('modal-editar-jugador')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-editar-jugador', '¡Datos actualizados!')">
+                <div class="form-group">
+                    <label>Estado Actual</label>
+                    <select class="role-select">
+                        <option selected>Activo</option>
+                        <option>Lesionado (Baja temporal)</option>
+                        <option>Inactivo (Baja definitiva)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Actualizar Categoría</label>
+                    <select class="role-select">
+                        <option selected>Sub-13 (Actual)</option>
+                        <option>Sub-15 (Ascenso)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Actualizar Datos Médicos</label>
+                    <textarea class="form-input" style="height: 80px;">Sin alergias registradas. Tipo de sangre O+.</textarea>
+                </div>
+                <button type="submit" class="btn-login">Guardar Cambios</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-evaluaciones" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Progreso: Diego Sánchez</h3>
+                <button class="close-modal" onclick="closeModal('modal-evaluaciones')">&times;</button>
+            </div>
+            
+            <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                <h4 style="color: white; margin-bottom: 10px;">Promedio General</h4>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span style="color: var(--text-muted);">Técnica</span>
+                    <span style="color: #4ade80; font-weight: bold;">8.5/10</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <span style="color: var(--text-muted);">Físico</span>
+                    <span style="color: #fbbf24; font-weight: bold;">7.0/10</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span style="color: var(--text-muted);">Asistencia</span>
+                    <span style="color: var(--primary); font-weight: bold;">92%</span>
+                </div>
+            </div>
+
+            <div style="margin-bottom: 20px;">
+                <h4 style="color: white; font-size: 0.9rem; margin-bottom: 10px;">Última Evaluación (Oct 2025)</h4>
+                <p style="color: var(--text-muted); font-size: 0.85rem; font-style: italic;">
+                    "Excelente control de balón. Necesita mejorar resistencia en los últimos minutos." - Coach Juan
+                </p>
+            </div>
+
+            <button class="btn-outline" style="width: 100%;" onclick="alert('Generando reporte completo PDF...')">
+                <i class="fas fa-download"></i> Descargar Historial Completo
+            </button>
+        </div>
+    </div>
+
+    <div id="modal-aprobar-inscripcion" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Finalizar Inscripción</h3>
+                <button class="close-modal" onclick="closeModal('modal-aprobar-inscripcion')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-aprobar-inscripcion', '¡Inscripción aprobada y beca aplicada!')">
+                
+                <div style="background: rgba(16, 185, 129, 0.1); padding: 15px; border-radius: 10px; margin-bottom: 20px; border: 1px solid rgba(16, 185, 129, 0.3);">
+                    <strong style="color: #10b981;">Solicitante: Mateo Díaz</strong>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">
+                        Costo Base Anual: $150.00
+                    </p>
+                </div>
+
+                <div class="form-group">
+                    <label>Aplicar Descuento / Beca</label>
+                    <select class="role-select" id="beca-select" onchange="calcularTotal()">
+                        <option value="0">Ninguno (Pago Completo)</option>
+                        <option value="20">Beca Parcial (20%)</option>
+                        <option value="50">Media Beca (50%)</option>
+                        <option value="100">Beca Completa (100%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Total a Pagar</label>
+                    <input type="text" id="total-pagar" class="form-input" value="$150.00" readonly style="font-weight: bold; color: var(--accent);">
+                </div>
+
+                <div class="form-group">
+                    <label>Asignar a Grupo</label>
+                    <select class="role-select">
+                        <option>Grupo A (Lunes/Miércoles)</option>
+                        <option>Grupo B (Martes/Jueves)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-login">Confirmar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-ascenso" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Promover Jugador</h3>
+                <button class="close-modal" onclick="closeModal('modal-ascenso')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-ascenso', '¡Jugador promovido exitosamente!')">
+                <p style="color: var(--text-muted); margin-bottom: 20px;">
+                    Estás a punto de mover a <strong>Diego Sánchez</strong> de categoría.
+                </p>
+                <div class="form-group">
+                    <label>Categoría Actual</label>
+                    <input type="text" class="form-input" value="Sub-13" readonly style="opacity: 0.7;">
+                </div>
+                <div class="form-group">
+                    <label>Nueva Categoría</label>
+                    <select class="role-select">
+                        <option>Sub-15</option>
+                        <option>Sub-17</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-login" style="background: linear-gradient(135deg, #10b981, #059669);">Confirmar Ascenso</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    
+    <script>
+        // Cálculo simple de beca en el modal
+        function calcularTotal() {
+            const porcentaje = document.getElementById('beca-select').value;
+            const base = 150;
+            const descuento = (base * porcentaje) / 100;
+            const total = base - descuento;
+            document.getElementById('total-pagar').value = '$' + total.toFixed(2);
+        }
+    </script>
+
+</body>
+</html>

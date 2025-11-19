@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagos y Facturación | Águilas FC</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="img/Logo.png" alt="Logo">
+                <span>Portal Familiar</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="portal_tutor.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="pagos.html" class="active"><i class="fas fa-file-invoice-dollar"></i> Pagos</a>
+                <a href="horarios_torneos.html"><i class="fas fa-calendar-alt"></i> Horarios</a>
+                <a href="tienda.html"><i class="fas fa-shopping-bag"></i> Tienda</a>
+                <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.2); margin: 0 10px;"></div>
+                <span style="font-size: 0.9rem; color: white;">Ana Gómez</span>
+                <button onclick="window.location.href='index.html'" class="btn-outline" style="padding: 6px 12px; font-size: 0.8rem; border-radius: 8px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+        
+        <div class="section-header">
+            <div>
+                <h1 class="section-title">Finanzas</h1>
+                <p style="color: var(--text-muted);">Historial de transacciones y servicios extra</p>
+            </div>
+            <button class="btn-primary" onclick="setupPayment('$50.00', 'Mensualidad Noviembre'); openModal('modal-pago')">
+                <i class="fas fa-credit-card"></i> Pagar Mensualidad ($50.00)
+            </button>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 30px;">
+                    <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 50px; height: 50px; background: rgba(34, 197, 94, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #4ade80; font-size: 1.5rem;">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Pagado este Año</div>
+                            <div style="font-size: 1.5rem; font-weight: 800; color: white;">$450.00</div>
+                        </div>
+                    </div>
+                    <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px; border-color: rgba(249, 115, 22, 0.3);">
+                        <div style="width: 50px; height: 50px; background: rgba(249, 115, 22, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.5rem;">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: 0.85rem; color: var(--text-muted);">Saldo Pendiente</div>
+                            <div style="font-size: 1.5rem; font-weight: 800; color: var(--accent);">$50.00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3 style="color: white; margin-bottom: 20px;">Historial de Facturas</h3>
+                    <div style="overflow-x: auto;">
+                        <table class="clean-table">
+                            <thead>
+                                <tr>
+                                    <th>Concepto</th>
+                                    <th>Fecha</th>
+                                    <th>Monto</th>
+                                    <th>Estado</th>
+                                    <th>PDF</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="background: rgba(249, 115, 22, 0.05);">
+                                    <td>
+                                        <div style="font-weight: 600; color: white;">Mensualidad Noviembre</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">#FAC-2025-112</div>
+                                    </td>
+                                    <td>15 Nov 2025</td>
+                                    <td style="font-weight: bold; color: white;">$50.00</td>
+                                    <td><span class="badge badge-warning">Pendiente</span></td>
+                                    <td><button class="btn-outline" style="padding: 5px 10px; border:none;"><i class="fas fa-download"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: 600; color: white;">Uniforme Visitante</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">Tienda Oficial</div>
+                                    </td>
+                                    <td>10 Nov 2025</td>
+                                    <td style="font-weight: bold; color: white;">$45.00</td>
+                                    <td><span class="badge badge-success">Pagado</span></td>
+                                    <td><button class="btn-outline" style="padding: 5px 10px; border:none;"><i class="fas fa-download"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: 600; color: white;">Mensualidad Octubre</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">#FAC-2025-098</div>
+                                    </td>
+                                    <td>15 Oct 2025</td>
+                                    <td style="font-weight: bold; color: white;">$50.00</td>
+                                    <td><span class="badge badge-success">Pagado</span></td>
+                                    <td><button class="btn-outline" style="padding: 5px 10px; border:none;"><i class="fas fa-download"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                
+                <div class="card" style="border-color: rgba(59, 130, 246, 0.4);">
+                    <h4 style="color: white; font-size: 1.1rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                        <i class="fas fa-star" style="color: var(--accent);"></i> Servicios Adicionales
+                    </h4>
+
+                    <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                            <h4 style="color: white; font-size: 0.95rem; margin: 0;">Copa Navidad 2025</h4>
+                            <span style="color: var(--accent); font-weight: bold;">$15.00</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px;">Inscripción jugador (Sub-14)</p>
+                        <button class="btn-outline" style="width: 100%; font-size: 0.85rem;" onclick="setupPayment('$15.00', 'Inscripción Copa Navidad'); openModal('modal-pago')">
+                            Pagar Inscripción
+                        </button>
+                    </div>
+
+                    <div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px;">
+                            <h4 style="color: white; font-size: 0.95rem; margin: 0;">Plan de Refuerzo Físico</h4>
+                            <span style="color: var(--accent); font-weight: bold;">$30.00</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px;">4 sesiones extra (Sábados)</p>
+                        <button class="btn-outline" style="width: 100%; font-size: 0.85rem;" onclick="setupPayment('$30.00', 'Plan Refuerzo Físico'); openModal('modal-pago')">
+                            Contratar Plan
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h4 style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 20px;">Método de Pago</h4>
+                    
+                    <div class="payment-method-card">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div class="card-chip"></div>
+                            <i class="fab fa-cc-visa" style="font-size: 2rem; color: white;"></i>
+                        </div>
+                        <div class="card-number">•••• •••• •••• 4242</div>
+                        <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                            <div>
+                                <div style="font-size: 0.7rem; color: #aaa;">TITULAR</div>
+                                <div class="card-name">ANA GÓMEZ</div>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.7rem; color: #aaa;">EXPIRA</div>
+                                <div style="color: white;">12/28</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modal-pago" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Realizar Pago</h3>
+                <button class="close-modal" onclick="closeModal('modal-pago')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-pago', '¡Pago registrado correctamente!')">
+                
+                <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                    <span style="color: var(--text-muted); font-size: 0.9rem;">Total a Pagar</span>
+                    <div id="pay-amount" style="font-size: 2rem; font-weight: 800; color: white;">$0.00</div>
+                    <span id="pay-concept" style="color: var(--accent); font-size: 0.85rem;">Concepto</span>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-wallet"></i> Método de Pago</label>
+                    <select id="paymentMethod" class="role-select" onchange="togglePaymentOptions()">
+                        <option value="card" selected>💳 Tarjeta de Crédito / Débito</option>
+                        <option value="bank">🏦 Cuenta de Banco (ACH)</option>
+                        <option value="yappy">📱 Yappy</option>
+                    </select>
+                </div>
+
+                <div id="option-card" class="payment-option">
+                    <div class="form-group">
+                        <label>Seleccionar Tarjeta</label>
+                        <select class="role-select">
+                            <option>Visa terminada en 4242</option>
+                            <option>Mastercard terminada en 8899</option>
+                            <option>Nueva Tarjeta...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="password" class="form-input" placeholder="123" style="width: 100px;" required>
+                    </div>
+                </div>
+
+                <div id="option-bank" class="payment-option" style="display: none;">
+                    <div style="background: rgba(59,130,246,0.1); padding: 15px; border-radius: 8px; border: 1px solid rgba(59,130,246,0.3); margin-bottom: 15px; font-size: 0.9rem; color: var(--text-muted);">
+                        <strong style="color:white; font-size:1rem;">Banco General</strong><br>
+                        Cuenta de Ahorros: <span style="color:white; font-family:monospace;">04-00-01-234567</span><br>
+                        Nombre: <strong>Águilas FC</strong>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Comprobante</label>
+                        <input type="text" class="form-input" placeholder="Ej: 12345678">
+                    </div>
+                </div>
+
+                <div id="option-yappy" class="payment-option" style="display: none;">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <p style="color: var(--text-muted); margin-bottom: 5px;">Directorio Yappy:</p>
+                        <h2 style="color: #00c8b1; font-weight: 800; font-size: 2rem;">@AguilasFC</h2>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de Confirmación</label>
+                        <input type="text" class="form-input" placeholder="Ej: 987654">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-login" style="margin-top: 15px;">
+                    Confirmar Pago
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    
+    <script>
+        // 1. Cambiar opciones de pago (Tarjeta/Banco/Yappy)
+        function togglePaymentOptions() {
+            const method = document.getElementById('paymentMethod').value;
+            document.getElementById('option-card').style.display = 'none';
+            document.getElementById('option-bank').style.display = 'none';
+            document.getElementById('option-yappy').style.display = 'none';
+            document.getElementById('option-' + method).style.display = 'block';
+        }
+
+        // 2. Configurar el Modal con el monto y concepto correcto
+        function setupPayment(amount, concept) {
+            document.getElementById('pay-amount').innerText = amount;
+            document.getElementById('pay-concept').innerText = concept;
+        }
+    </script>
+
+</body>
+</html>

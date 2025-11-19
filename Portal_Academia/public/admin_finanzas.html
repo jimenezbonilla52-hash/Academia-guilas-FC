@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanzas | Panel Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="img/Logo.png" alt="Logo">
+                <span>Panel Admin</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="admin_dashboard.html"><i class="fas fa-home"></i> Inicio</a>
+                <a href="admin_jugadores.html"><i class="fas fa-futbol"></i> Jugadores</a>
+                <a href="admin_entrenadores.html"><i class="fas fa-whistle"></i> Entrenadores</a>
+                <a href="admin_comunicacion.html"><i class="fas fa-bullhorn"></i> Comunicación</a>
+                <a href="admin_inventario.htm"><i class="fas fa-tshirt"></i> Tienda</a>
+                <a href="admin_finanzas.html"class="active"><i class="fas fa-chart-line"></i> Finanzas</a>
+                <a href="admin_usuarios.html"><i class="fas fa-users-cog"></i> Usuarios</a>
+                <div style="width:1px; height:20px; background:rgba(255,255,255,0.2); margin: 0 10px;"></div>
+                <button onclick="window.location.href='index.html'" class="btn-outline" style="padding: 6px 12px; font-size: 0.8rem; border-radius: 8px;">
+                    <i class="fas fa-sign-out-alt"></i> Salir
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+        
+        <div class="section-header">
+            <div>
+                <h1 class="section-title">Gestión Financiera</h1>
+                <p style="color: var(--text-muted);">Control de caja, facturación y cobranza.</p>
+            </div>
+            <div style="text-align: right;">
+                <span style="color: var(--text-muted); font-size: 0.9rem;">Balance Actual:</span>
+                <div style="font-size: 1.5rem; font-weight: 800; color: #10b981;">$12,540.00</div>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px;">
+            <div class="card" style="padding: 20px; border-left: 4px solid #3b82f6;">
+                <div style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 5px;">Ingresos Mes</div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: white;">$12,540</div>
+            </div>
+            <div class="card" style="padding: 20px; border-left: 4px solid #f59e0b;">
+                <div style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 5px;">Por Cobrar</div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: white;">$3,200</div>
+                <div style="font-size: 0.8rem; color: #f59e0b;">14 Alumnos</div>
+            </div>
+            <div class="card" style="padding: 20px; border-left: 4px solid #8b5cf6;">
+                <div style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 5px;">Tienda</div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: white;">$4,850</div>
+            </div>
+            <div class="card" style="padding: 20px; border-left: 4px solid #10b981;">
+                <div style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; margin-bottom: 5px;">Meta Mensual</div>
+                <div style="font-size: 1.8rem; font-weight: 800; color: white;">83%</div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 30px; background: linear-gradient(to right, var(--bg-card), #1e293b);">
+            <h3 style="color: white; margin-bottom: 15px; font-size: 1.1rem;">Acciones Rápidas</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                
+                <button class="btn-primary" style="justify-content: center; background: #f59e0b;" onclick="openModal('modal-registrar-pago')">
+                    <i class="fas fa-plus-circle"></i> Registrar Ingreso
+                </button>
+
+                <button class="btn-outline" style="justify-content: center; border-color: #ef4444; color: #ef4444;" onclick="document.getElementById('deudas-panel').scrollIntoView({behavior: 'smooth'})">
+                    <i class="fas fa-exclamation-circle"></i> Ver Deudores
+                </button>
+
+                <button class="btn-outline" style="justify-content: center;" onclick="alert('Generando Reporte de Ingresos PDF...')">
+                    <i class="fas fa-file-invoice-dollar"></i> Reporte Ingresos
+                </button>
+
+                <button class="btn-outline" style="justify-content: center;" onclick="alert('Enviando recordatorios a 14 padres...')">
+                    <i class="fas fa-bell"></i> Recordar a Todos
+                </button>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h3 style="color: white; font-size: 1.2rem; margin: 0;">Últimos Movimientos</h3>
+                    <input type="text" placeholder="Buscar recibo..." style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); padding: 8px 15px; border-radius: 8px; color: white; outline: none; width: 200px;">
+                </div>
+
+                <div style="overflow-x: auto;">
+                    <table class="clean-table">
+                        <thead>
+                            <tr>
+                                <th>Recibo</th>
+                                <th>Alumno/Tutor</th>
+                                <th>Concepto</th>
+                                <th>Monto</th>
+                                <th>Estado</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td style="color: var(--text-muted);">#1024</td>
+                                <td style="font-weight: 600; color: white;">Ana Gómez</td>
+                                <td>Mensualidad Nov</td>
+                                <td style="color: #10b981; font-weight: bold;">+$50.00</td>
+                                <td><span class="badge badge-success">Confirmado</span></td>
+                                <td><button class="btn-outline" style="border:none; padding: 5px;"><i class="fas fa-eye"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td style="color: var(--text-muted);">#1023</td>
+                                <td style="font-weight: 600; color: white;">Carlos Ruiz</td>
+                                <td>Uniforme + Medias</td>
+                                <td style="color: #10b981; font-weight: bold;">+$55.00</td>
+                                <td><span class="badge badge-success">Confirmado</span></td>
+                                <td><button class="btn-outline" style="border:none; padding: 5px;"><i class="fas fa-eye"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td style="color: var(--text-muted);">#1022</td>
+                                <td style="font-weight: 600; color: white;">Elena M.</td>
+                                <td>Inscripción 2025</td>
+                                <td style="color: #10b981; font-weight: bold;">+$150.00</td>
+                                <td><span class="badge badge-success">Confirmado</span></td>
+                                <td><button class="btn-outline" style="border:none; padding: 5px;"><i class="fas fa-eye"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="deudas-panel" class="card" style="border-color: #ef4444;">
+                <h3 style="color: white; margin-bottom: 15px; font-size: 1.1rem; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-user-clock" style="color: #ef4444;"></i> Pagos Pendientes (Morosidad)
+                </h3>
+                
+                <div class="widget-item">
+                    <div style="flex-grow: 1;">
+                        <div style="font-weight: 600; color: white;">Pedro Sánchez (Sub-10)</div>
+                        <div style="font-size: 0.8rem; color: #ef4444;">Debe: 2 Meses ($100.00)</div>
+                    </div>
+                    <button class="btn-outline" style="padding: 5px 10px; font-size: 0.8rem; border-color: #ef4444; color: #ef4444;" onclick="alert('Recordatorio enviado a Pedro')">
+                        <i class="fas fa-paper-plane"></i> Cobrar
+                    </button>
+                </div>
+
+                <div class="widget-item">
+                    <div style="flex-grow: 1;">
+                        <div style="font-weight: 600; color: white;">Luis Torres (Sub-14)</div>
+                        <div style="font-size: 0.8rem; color: #f59e0b;">Debe: Uniforme ($45.00)</div>
+                    </div>
+                    <button class="btn-outline" style="padding: 5px 10px; font-size: 0.8rem; border-color: #f59e0b; color: #f59e0b;" onclick="alert('Recordatorio enviado a Luis')">
+                        <i class="fas fa-paper-plane"></i> Cobrar
+                    </button>
+                </div>
+
+                <div class="widget-item" style="border-bottom: none;">
+                    <div style="flex-grow: 1;">
+                        <div style="font-weight: 600; color: white;">Marta J. (Sub-8)</div>
+                        <div style="font-size: 0.8rem; color: #ef4444;">Debe: Inscripción ($150.00)</div>
+                    </div>
+                    <button class="btn-outline" style="padding: 5px 10px; font-size: 0.8rem; border-color: #ef4444; color: #ef4444;" onclick="alert('Recordatorio enviado a Marta')">
+                        <i class="fas fa-paper-plane"></i> Cobrar
+                    </button>
+                </div>
+
+                <button class="btn-outline" style="width: 100%; margin-top: 15px; font-size: 0.85rem;">
+                    Ver Lista Completa de Morosos
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <div id="modal-registrar-pago" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Registrar Ingreso Manual</h3>
+                <button class="close-modal" onclick="closeModal('modal-registrar-pago')">&times;</button>
+            </div>
+            <form class="modal-form" onsubmit="handleSubmit(event, 'modal-registrar-pago', '¡Pago registrado correctamente!')">
+                <div class="form-group">
+                    <label>Buscar Alumno o Tutor</label>
+                    <input type="text" class="form-input" placeholder="Nombre, Cédula o ID..." required>
+                </div>
+                
+                <div style="display:flex; gap:15px;">
+                    <div class="form-group" style="flex:1;">
+                        <label>Concepto</label>
+                        <select class="role-select">
+                            <option>Mensualidad</option>
+                            <option>Inscripción Anual</option>
+                            <option>Uniforme / Tienda</option>
+                            <option>Torneo / Evento</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="flex:1;">
+                        <label>Monto ($)</label>
+                        <input type="number" class="form-input" placeholder="0.00" step="0.01" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Método de Pago</label>
+                    <select class="role-select">
+                        <option>Efectivo</option>
+                        <option>Transferencia Bancaria (ACH)</option>
+                        <option>Yappy</option>
+                        <option>Tarjeta de Crédito (POS)</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Notas / Referencia</label>
+                    <input type="text" class="form-input" placeholder="N° de comprobante opcional">
+                </div>
+
+                <button type="submit" class="btn-login" style="background: #f59e0b; margin-top: 10px;">
+                    Confirmar y Generar Recibo
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

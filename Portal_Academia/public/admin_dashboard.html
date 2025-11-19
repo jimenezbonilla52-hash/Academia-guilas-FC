@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Panel Admin</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <div class="logo">
+                <img src="img/Logo.png" alt="Logo">
+                <span>Panel Admin</span>
+            </div>
+            
+            <nav class="nav-menu" style="gap: 15px; font-size: 0.9rem;">
+                <a href="admin_dashboard.html" class="active"><i class="fas fa-home"></i> Inicio</a>
+                <a href="admin_jugadores.html"><i class="fas fa-futbol"></i> Jugadores</a>
+                <a href="admin_entrenadores.html"><i class="fas fa-whistle"></i> Entrenadores</a>
+                <a href="admin_comunicacion.html"><i class="fas fa-bullhorn"></i> Comunicación</a>
+                <a href="admin_inventario.htm"><i class="fas fa-tshirt"></i> Tienda</a>
+                <a href="admin_finanzas.html"><i class="fas fa-chart-line"></i> Finanzas</a>
+                <a href="admin_usuarios.html"><i class="fas fa-users-cog"></i> Usuarios</a>
+                
+                <div style="width:1px; height:20px; background:rgba(255,255,255,0.2); margin: 0 5px;"></div>
+                
+                <button onclick="window.location.href='index.html'" class="btn-outline" style="padding: 5px 10px;">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 40px; padding-bottom: 60px;">
+        
+        <div class="section-header">
+            <div>
+                <h1 class="section-title">Resumen del Club</h1>
+                <p style="color: var(--text-muted);">Estado actual y alertas del sistema.</p>
+            </div>
+            <div style="font-size: 0.9rem; color: #10b981;">
+                <i class="fas fa-circle" style="font-size: 0.6rem; margin-right: 5px;"></i> Sistema Operativo
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-bottom: 40px;">
+            
+            <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px; border-left: 4px solid var(--primary);">
+                <div style="width: 50px; height: 50px; background: rgba(59, 130, 246, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.5rem;">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 800; color: white;">285</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Activos</div>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px; border-left: 4px solid #10b981;">
+                <div style="width: 50px; height: 50px; background: rgba(16, 185, 129, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #10b981; font-size: 1.5rem;">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 800; color: white;">$12.5k</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Ingresos Mes</div>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px; border-left: 4px solid #8b5cf6;">
+                <div style="width: 50px; height: 50px; background: rgba(139, 92, 246, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #8b5cf6; font-size: 1.5rem;">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 800; color: white;">8</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Pedidos Nuevos</div>
+                </div>
+            </div>
+
+            <div class="card" style="padding: 20px; display: flex; align-items: center; gap: 15px; border-left: 4px solid var(--accent);">
+                <div style="width: 50px; height: 50px; background: rgba(234, 88, 12, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1.5rem;">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; font-weight: 800; color: white;">3</div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Solicitudes</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            
+            <div class="card">
+                <h3 style="color: white; margin-bottom: 20px; font-size: 1.2rem;">Actividad Reciente</h3>
+                
+                <div class="widget-item">
+                    <div class="widget-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: white;">Pago Recibido</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Ana Gómez pagó mensualidad ($50.00)</div>
+                        <div style="font-size: 0.75rem; color: #64748b; margin-top: 2px;">Hace 10 min</div>
+                    </div>
+                </div>
+
+                <div class="widget-item">
+                    <div class="widget-icon" style="background: rgba(59, 130, 246, 0.1); color: var(--primary);">
+                        <i class="fas fa-user-plus"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: white;">Nueva Inscripción</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Mateo Díaz (Sub-9) completó el formulario.</div>
+                        <div style="font-size: 0.75rem; color: #64748b; margin-top: 2px;">Hace 1 hora</div>
+                    </div>
+                </div>
+
+                <div class="widget-item">
+                    <div class="widget-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: white;">Reporte de Lesión</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Coach Juan reportó lesión de Sofía G.</div>
+                        <div style="font-size: 0.75rem; color: #64748b; margin-top: 2px;">Hace 3 horas</div>
+                    </div>
+                </div>
+
+                <div class="widget-item" style="border: none;">
+                    <div class="widget-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div>
+                        <div style="font-weight: 600; color: white;">Pedido Tienda #9902</div>
+                        <div style="font-size: 0.85rem; color: var(--text-muted);">Carlos Ruiz compró 1x Mochila.</div>
+                        <div style="font-size: 0.75rem; color: #64748b; margin-top: 2px;">Ayer</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 20px;">
+                
+                <div class="card">
+                    <h3 style="color: white; margin-bottom: 20px; font-size: 1.2rem;">Tareas Pendientes</h3>
+                    
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px; margin-bottom: 15px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <strong style="color: white;">Aprobar Inscripciones</strong>
+                            <span class="badge badge-warning">3</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px;">Hay solicitudes nuevas esperando revisión.</p>
+                        <button class="btn-primary" style="width: 100%; font-size: 0.85rem; padding: 8px;" onclick="window.location.href='admin_jugadores.html'">Ir a Inscripciones</button>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <strong style="color: white;">Despachar Pedidos</strong>
+                            <span class="badge badge-warning">8</span>
+                        </div>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px;">Pedidos pagados listos para entrega.</p>
+                        <button class="btn-outline" style="width: 100%; font-size: 0.85rem; padding: 8px;" onclick="window.location.href='admin_inventario.html'">Ir a Tienda</button>
+                    </div>
+                </div>
+
+                <div class="card" style="background: linear-gradient(160deg, var(--bg-card), rgba(16, 185, 129, 0.1));">
+                    <h4 style="color: white; margin-bottom: 10px;">Estado del Sistema</h4>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px;">
+                        <span>Servidor</span>
+                        <span style="color: #10b981;">En Línea</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 5px;">
+                        <span>Base de Datos</span>
+                        <span style="color: #10b981;">Conectada</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-muted);">
+                        <span>Último Backup</span>
+                        <span style="color: white;">Hoy, 04:00 AM</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+</body>
+</html>
